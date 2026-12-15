@@ -85,7 +85,7 @@
 .bh-viz-label{position:absolute;font:500 10px var(--mono);letter-spacing:.16em;color:var(--muted);z-index:3}
 .bh-viz-label b{color:var(--lime);font-weight:500}
 .bh-l1{top:16px;left:18px}.bh-l2{top:16px;right:18px;text-align:right}.bh-l3{bottom:16px;left:18px}.bh-l4{bottom:16px;right:18px;text-align:right}
-.bh-helix{position:absolute;left:8%;top:9%;width:150px;opacity:.85;height:82%;transform:translateX(-50%)}
+.bh-helix{position:absolute;left:14%;top:9%;width:150px;opacity:.85;height:82%;transform:translateX(-50%)}
 .bh-rung{position:absolute;left:0;right:0;height:10px;display:flex;align-items:center;justify-content:space-between;animation:bh-twist 3.4s ease-in-out infinite}
 .bh-rung i{width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
 .bh-rung i:last-child{background:var(--mag);box-shadow:0 0 14px var(--mag)}
