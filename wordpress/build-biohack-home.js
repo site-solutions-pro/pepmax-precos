@@ -85,7 +85,7 @@
 .bh-viz-label{position:absolute;font:500 10px var(--mono);letter-spacing:.16em;color:var(--muted);z-index:3}
 .bh-viz-label b{color:var(--lime);font-weight:500}
 .bh-l1{top:16px;left:18px}.bh-l2{top:16px;right:18px;text-align:right}.bh-l3{bottom:16px;left:18px}.bh-l4{bottom:16px;right:18px;text-align:right}
-.bh-helix{position:absolute;left:24%;top:9%;width:150px;opacity:.85;height:82%;transform:translateX(-50%)}
+.bh-helix{position:absolute;left:8%;top:9%;width:150px;opacity:.85;height:82%;transform:translateX(-50%)}
 .bh-rung{position:absolute;left:0;right:0;height:10px;display:flex;align-items:center;justify-content:space-between;animation:bh-twist 3.4s ease-in-out infinite}
 .bh-rung i{width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
 .bh-rung i:last-child{background:var(--mag);box-shadow:0 0 14px var(--mag)}
@@ -164,7 +164,6 @@ body{background:#03070a!important;margin:0}.wp-site-blocks{padding:0!important}.
 <div class="bh-viz-label bh-l1">SEQ.VIEW // <b>LIVE</b></div><div class="bh-viz-label bh-l2">PEPTIDE CHAIN<br>MODEL 3D-α</div>
 <div class="bh-viz-label bh-l3">LAB GRADE CATALOG</div><div class="bh-viz-label bh-l4">IN VITRO // <b>RUO</b></div>
 <div class="bh-scan"></div><div class="bh-helix">${helix}</div>${chart}
-<img class="bh-viz-vial b" src="${(window.__cutUrls||{})['tb-500'] || vial('TB-500', '10 mg')}" alt=""><img class="bh-viz-vial" src="${(window.__cutUrls||{})['bpc-157'] || vial('BPC-157', '10 mg')}" alt="">
 </div>
 </div></section>
 <section class="bh-sec" id="featured"><div class="bh-wrap">
