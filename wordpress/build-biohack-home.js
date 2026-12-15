@@ -198,7 +198,7 @@ body{background:#03070a!important;margin:0}.wp-site-blocks{padding:0!important}.
 
   const content = '<!-- wp:html -->\n' + html + '\n<!-- /wp:html -->';
   const existing = await fetch('/wp-json/wp/v2/pages?slug=home-biohack-preview&status=any&_fields=id', { headers: H }).then(r => r.json());
-  const body = JSON.stringify({ title: 'Home Biohack (preview)', slug: 'home-biohack-preview', status: 'publish', content, template: '' });
+  const body = JSON.stringify({ title: 'Home Biohack (preview)', slug: 'home-biohack-preview', status: 'publish', content, template: 'pepmax-blank' });
   const url = existing[0] ? `/wp-json/wp/v2/pages/${existing[0].id}` : '/wp-json/wp/v2/pages';
   const res = await fetch(url, { method: 'POST', headers: H, body }).then(r => r.json());
   window.__bh = { id: res.id, link: res.link, len: content.length, picks: picks.map(p => p.slug), missing: featured.filter(s => !bySlug[s]) };
