@@ -1318,10 +1318,34 @@ const variantViewModel=(p,item=p.items[0],index=0)=>Object.freeze({
  imageAlt:productImageAlt(p,item),
  imageMarkup:productImageMarkup(p,item,"lazy",index)
 });
+// Unified cart: every page stores line items in "pepmax-cart" as
+// [{key,slug,name,sku,presentation,price,qty}]. Older product pages wrote a
+// {cartKey:qty} map to "pepmax-cart-v1"; it is merged once and removed.
+const CART_STORAGE_KEY="pepmax-cart",LEGACY_CART_KEY="pepmax-cart-v1";
+function cartLineKey(p,item){return `${p.slug}|${item[0]}|${item[1]}`}
+function readUnifiedCart(){
+ let cart=[];try{const v=JSON.parse(localStorage.getItem(CART_STORAGE_KEY)||"[]");cart=Array.isArray(v)?v:[]}catch(_){}
+ let legacy=null;try{legacy=JSON.parse(localStorage.getItem(LEGACY_CART_KEY)||"null")}catch(_){}
+ if(legacy&&typeof legacy==="object"){
+  Object.entries(legacy).forEach(([key,qty])=>{
+   const n=Math.max(0,Math.floor(Number(qty)))||0;if(!n)return;
+   for(const p of PRODUCTS){const item=p.items.find(x=>cartKey(p,x)===key);if(!item)continue;
+    const line=cart.find(x=>x.key===cartLineKey(p,item));
+    if(line)line.qty=(Number(line.qty)||0)+n;else cart.push({key:cartLineKey(p,item),slug:p.slug,name:p.name,sku:item[0],presentation:item[1],price:Number(item[2]),qty:n});
+    break;}
+  });
+  localStorage.removeItem(LEGACY_CART_KEY);localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(cart));
+ }
+ return cart;
+}
+function addToUnifiedCart(p,item,qty){
+ const cart=readUnifiedCart(),key=cartLineKey(p,item),line=cart.find(x=>x.key===key);
+ if(line)line.qty=(Number(line.qty)||0)+qty;else cart.push({key,slug:p.slug,name:p.name,sku:item[0],presentation:item[1],price:Number(item[2]),qty});
+ localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(cart));
+}
 function updateNavCart(){
- let cart={};try{cart=JSON.parse(localStorage.getItem("pepmax-cart-v1")||"{}")}catch(_){}
- const total=Object.values(cart).reduce((sum,q)=>sum+(Math.max(0,Math.floor(Number(q)))||0),0);
- document.querySelectorAll(".nav-cart-count").forEach(el=>el.textContent=total);
+ const total=readUnifiedCart().reduce((sum,x)=>sum+(Math.max(0,Math.floor(Number(x.qty)))||0),0);
+ document.querySelectorAll(".nav-cart-count,[data-cart-count],#cartCount").forEach(el=>el.textContent=total);
 }
 function catalog(){
  updateNavCart();
@@ -1358,18 +1382,19 @@ function detail(slug){
  let selected=requestedIndex>=0?requestedIndex:0,qty=1;
  const draw=()=>{
   const x=p.items[selected];
-  document.querySelector("#product").innerHTML=`<div class="product-copy"><span class="eyebrow">Produto para pesquisa</span><h1>${p.name}</h1><p class="lead">${p.desc}</p><figure class="product-visual">${productImageMarkup(p,x,"eager",selected)}</figure><div class="facts"><div class="fact"><b>Pó liofilizado</b>Apresentação de pesquisa</div><div class="fact"><b>Imagem por dose</b>Rótulo: ${x[1]}</div><div class="fact"><b>Uso em pesquisa</b>Não destinado ao consumo humano</div></div></div><aside class="panel purchase-panel"><span class="eyebrow">Comprar ${p.name}</span><div class="purchase-summary"><span>Apresentação selecionada</span><b>${x[1]}</b><strong>${money(x[2])} <small>por vial</small></strong></div><div class="variants">${p.items.map((v,i)=>`<label class="variant ${i===selected?"selected":""}"><span><input type="radio" name="variant" value="${i}" ${i===selected?"checked":""}> <b>${v[1]}</b><br><span class="sku">SKU ${v[0]}</span></span><b>${money(v[2])}</b></label>`).join("")}</div><div class="buy-controls"><div class="qty-control"><button type="button" data-minus aria-label="Diminuir quantidade">−</button><input id="detailQty" type="number" min="1" value="${qty}" aria-label="Quantidade de vials"><button type="button" data-plus aria-label="Aumentar quantidade">+</button></div><button class="btn" type="button" data-cart-add>Comprar</button></div><p class="cart-confirm" id="cartConfirm" aria-live="polite"></p><a class="cart-link" href="../../shop/#checkout">Abrir carrinho e finalizar →</a><p class="sku">Preços em dólar americano, por vial. Frete e impostos não incluídos.</p></aside>${techSpecs(slug)}`;
+  document.querySelector("#product").innerHTML=`<div class="product-copy"><span class="eyebrow">Produto para pesquisa</span><h1>${p.name}</h1><p class="lead">${p.desc}</p><figure class="product-visual">${productImageMarkup(p,x,"eager",selected)}</figure><div class="facts"><div class="fact"><b>Pó liofilizado</b>Apresentação de pesquisa</div><div class="fact"><b>Imagem por dose</b>Rótulo: ${x[1]}</div><div class="fact"><b>Uso em pesquisa</b>Não destinado ao consumo humano</div></div></div><aside class="panel purchase-panel"><span class="eyebrow">Comprar ${p.name}</span><div class="purchase-summary"><span>Apresentação selecionada</span><b>${x[1]}</b><strong>${money(x[2])} <small>por vial</small></strong></div><div class="variants">${p.items.map((v,i)=>`<label class="variant ${i===selected?"selected":""}"><span><input type="radio" name="variant" value="${i}" ${i===selected?"checked":""}> <b>${v[1]}</b><br><span class="sku">SKU ${v[0]}</span></span><b>${money(v[2])}</b></label>`).join("")}</div><div class="buy-controls"><div class="qty-control"><button type="button" data-minus aria-label="Diminuir quantidade">−</button><input id="detailQty" type="number" min="1" value="${qty}" aria-label="Quantidade de vials"><button type="button" data-plus aria-label="Aumentar quantidade">+</button></div><button class="btn" type="button" data-cart-add>Comprar</button></div><p class="cart-confirm" id="cartConfirm" aria-live="polite"></p><a class="cart-link" href="../../checkout/">Finalizar pedido →</a><p class="sku">Preços em dólar americano, por vial. Frete e impostos não incluídos.</p><p class="sku ruo-note"><b>Somente para pesquisa laboratorial.</b> Não destinado a uso humano ou veterinário, nem ao consumo. Venda restrita a maiores de 21 anos.</p></aside>${techSpecs(slug)}`;
   document.querySelectorAll('input[name="variant"]').forEach(el=>el.onchange=()=>{selected=Number(el.value);const item=p.items[selected];const sku=String(item[0]||"").trim();history.replaceState(null,"",sku&&sku!=="—"?`?sku=${encodeURIComponent(sku)}`:`?dose=${encodeURIComponent(item[1])}`);draw()});
   document.querySelector("[data-minus]").onclick=()=>{qty=Math.max(1,qty-1);draw()};
   document.querySelector("[data-plus]").onclick=()=>{qty+=1;draw()};
   document.querySelector("#detailQty").onchange=e=>{qty=Math.max(1,Math.floor(Number(e.target.value))||1);e.target.value=qty};
   document.querySelector("[data-cart-add]").onclick=()=>{
    qty=Math.max(1,Math.floor(Number(document.querySelector("#detailQty").value))||1);
-   let cart={};try{cart=JSON.parse(localStorage.getItem("pepmax-cart-v1")||"{}")}catch(_){}
-   const key=cartKey(p,x);
-   cart[key]=(Number(cart[key])||0)+qty;localStorage.setItem("pepmax-cart-v1",JSON.stringify(cart));updateNavCart();
+   addToUnifiedCart(p,x,qty);updateNavCart();
    document.querySelector("#cartConfirm").textContent=`${qty} vial${qty>1?"s":""} de ${x[1]} adicionado${qty>1?"s":""} ao carrinho.`;
   };
  };
  draw();
 }
+
+// Merge any legacy cart into the unified cart as soon as the catalog loads.
+try{readUnifiedCart()}catch(_){}
