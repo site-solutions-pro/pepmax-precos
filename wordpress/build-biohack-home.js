@@ -27,13 +27,15 @@
     const a = (p.attributes || []).find(x => /presentation/i.test(x.name));
     return a && a.options && a.options[0] ? a.options[0] : '';
   };
+  const UP = '/wp-content/uploads/2026/12/';
+  const photo = p => (window.__cutUrls && window.__cutUrls[p.slug]) || '';
   const path = u => { try { return new URL(u).pathname } catch { return u } };
 
   const ticker = all.slice(0, 40).map(p => `<span>${esc(p.name)} <b>$${Number(p.price || 0).toFixed(2)}</b></span>`).join('');
   const cards = picks.map((p, i) => `
 <a class="bh-card" href="${path(p.permalink)}">
  <div class="bh-card-top"><span>CMP-${String(i + 1).padStart(3, '0')}</span><span>${esc(p.sku || 'RUO')}</span></div>
- <div class="bh-card-media"><img src="${vial(p.name, doseOf(p))}" alt="${esc(p.name)} research vial" loading="lazy"></div>
+ <div class="bh-card-media"><img src="${photo(p) || vial(p.name, doseOf(p))}" alt="${esc(p.name)} research vial" loading="lazy"></div>
  <div class="bh-card-info"><h3>${esc(p.name)}</h3><div class="bh-card-row"><strong>from $${Number(p.price || 0).toFixed(2)}</strong><em>View specs →</em></div></div>
 </a>`).join('');
 
@@ -77,13 +79,13 @@
 .bh-readout div{padding:14px 16px;border-right:1px solid var(--line)}.bh-readout div:last-child{border-right:0}
 .bh-readout small{display:block;font:500 10px var(--mono);letter-spacing:.18em;color:var(--muted)}
 .bh-readout b{display:block;margin-top:4px;font:600 20px var(--mono);color:var(--cyan)}
-.bh-viz{position:relative;overflow:hidden;height:560px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(7,16,22,.6),rgba(3,7,10,.4))}
+.bh-viz{position:relative;overflow:hidden;height:560px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(3,7,10,.55),rgba(3,7,10,.25) 40%,rgba(3,7,10,.75)),url(/wp-content/uploads/2026/12/pepmax-cinematic-lab-hero-v1.webp) 62% center/cover no-repeat}
 .bh-viz:before,.bh-viz:after{content:"";position:absolute;width:22px;height:22px;border:2px solid var(--cyan)}
 .bh-viz:before{top:-1px;left:-1px;border-right:0;border-bottom:0}.bh-viz:after{bottom:-1px;right:-1px;border-left:0;border-top:0}
 .bh-viz-label{position:absolute;font:500 10px var(--mono);letter-spacing:.16em;color:var(--muted);z-index:3}
 .bh-viz-label b{color:var(--lime);font-weight:500}
 .bh-l1{top:16px;left:18px}.bh-l2{top:16px;right:18px;text-align:right}.bh-l3{bottom:16px;left:18px}.bh-l4{bottom:16px;right:18px;text-align:right}
-.bh-helix{position:absolute;left:50%;top:9%;width:210px;height:82%;transform:translateX(-50%)}
+.bh-helix{position:absolute;left:24%;top:9%;width:150px;opacity:.85;height:82%;transform:translateX(-50%)}
 .bh-rung{position:absolute;left:0;right:0;height:10px;display:flex;align-items:center;justify-content:space-between;animation:bh-twist 3.4s ease-in-out infinite}
 .bh-rung i{width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
 .bh-rung i:last-child{background:var(--mag);box-shadow:0 0 14px var(--mag)}
@@ -91,8 +93,8 @@
 @keyframes bh-twist{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
 .bh-scan{position:absolute;left:0;right:0;height:80px;background:linear-gradient(180deg,transparent,rgba(184,255,60,.12),transparent);animation:bh-scanmv 5s linear infinite;z-index:2}
 @keyframes bh-scanmv{from{top:-80px}to{top:100%}}
-.bh-viz-vial{position:absolute;right:7%;bottom:9%;width:120px;filter:drop-shadow(0 24px 26px rgba(0,0,0,.7));z-index:2}
-.bh-viz-vial.b{right:auto;left:7%;bottom:14%;width:96px;opacity:.85}
+.bh-viz-vial{position:absolute;right:5%;bottom:6%;width:150px;filter:drop-shadow(0 24px 26px rgba(0,0,0,.7));z-index:2}
+.bh-viz-vial.b{right:30%;bottom:9%;width:118px;opacity:.95}
 .bh-chart{position:absolute;left:18px;right:18px;bottom:46px;height:70px;opacity:.55;z-index:1}
 .bh-sec{padding:96px 0;border-bottom:1px solid var(--line)}
 .bh-sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px}
@@ -105,7 +107,7 @@
 .bh-card:hover{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 18px 40px rgba(32,223,247,.12)}
 .bh-card-top{display:flex;justify-content:space-between;padding:12px 14px;font:500 10px var(--mono);letter-spacing:.14em;color:var(--muted);border-bottom:1px solid var(--line)}
 .bh-card-media{height:280px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 78%,rgba(32,223,247,.14),transparent 45%)}
-.bh-card-media img{height:240px;width:auto;filter:drop-shadow(0 22px 22px rgba(0,0,0,.6))}
+.bh-card-media img{height:250px;width:auto;max-width:88%;object-fit:contain;filter:drop-shadow(0 22px 22px rgba(0,0,0,.6))}
 .bh-card-info{padding:16px;border-top:1px solid var(--line)}
 .bh-card-info h3{font-size:19px;font-weight:600;letter-spacing:-.02em}
 .bh-card-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font:500 12px var(--mono)}
@@ -162,7 +164,7 @@ body{background:#03070a!important;margin:0}.wp-site-blocks{padding:0!important}.
 <div class="bh-viz-label bh-l1">SEQ.VIEW // <b>LIVE</b></div><div class="bh-viz-label bh-l2">PEPTIDE CHAIN<br>MODEL 3D-α</div>
 <div class="bh-viz-label bh-l3">LAB GRADE CATALOG</div><div class="bh-viz-label bh-l4">IN VITRO // <b>RUO</b></div>
 <div class="bh-scan"></div><div class="bh-helix">${helix}</div>${chart}
-<img class="bh-viz-vial b" src="${vial('TB-500', '10 mg')}" alt=""><img class="bh-viz-vial" src="${vial('BPC-157', '10 mg')}" alt="">
+<img class="bh-viz-vial b" src="${(window.__cutUrls||{})['tb-500'] || vial('TB-500', '10 mg')}" alt=""><img class="bh-viz-vial" src="${(window.__cutUrls||{})['bpc-157'] || vial('BPC-157', '10 mg')}" alt="">
 </div>
 </div></section>
 <section class="bh-sec" id="featured"><div class="bh-wrap">
