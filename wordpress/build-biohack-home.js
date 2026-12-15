@@ -32,7 +32,7 @@
   const ticker = all.slice(0, 40).map(p => `<span>${esc(p.name)} <b>$${Number(p.price || 0).toFixed(2)}</b></span>`).join('');
   const cards = picks.map((p, i) => `
 <a class="bh-card" href="${path(p.permalink)}">
- <div class="bh-card-top"><span>CMP-${String(i + 1).padStart(3, '0')}</span><span>${esc(p.sku || '')}</span></div>
+ <div class="bh-card-top"><span>CMP-${String(i + 1).padStart(3, '0')}</span><span>${esc(p.sku || 'RUO')}</span></div>
  <div class="bh-card-media"><img src="${vial(p.name, doseOf(p))}" alt="${esc(p.name)} research vial" loading="lazy"></div>
  <div class="bh-card-info"><h3>${esc(p.name)}</h3><div class="bh-card-row"><strong>from $${Number(p.price || 0).toFixed(2)}</strong><em>View specs →</em></div></div>
 </a>`).join('');
@@ -45,7 +45,7 @@
   }
 
   const css = `
-.bh{--bg:#03070a;--panel:#071016;--line:#14303a;--cyan:#20dff7;--lime:#b8ff3c;--mag:#ff2aa8;--text:#eef6f8;--muted:#8fa3ab;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;background:var(--bg);color:var(--text);font:15px/1.6 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;width:100%;max-width:none!important;margin:0!important}
+.bh{--bg:#03070a;--panel:#071016;--line:#14303a;--cyan:#20dff7;--lime:#b8ff3c;--mag:#ff2aa8;--text:#eef6f8;--muted:#8fa3ab;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;background:var(--bg);color:var(--text);font:15px/1.6 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;width:100%;max-width:none!important;margin:0!important}
 .bh *{box-sizing:border-box}.bh a{color:inherit;text-decoration:none}.bh h1,.bh h2,.bh h3{color:var(--text);margin:0;font-family:"Space Grotesk","Inter",sans-serif}
 .bh-wrap{width:min(1320px,calc(100% - 48px));margin:0 auto}
 .bh-grid-bg{background-image:linear-gradient(rgba(32,223,247,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(32,223,247,.05) 1px,transparent 1px);background-size:44px 44px}
@@ -77,7 +77,7 @@
 .bh-readout div{padding:14px 16px;border-right:1px solid var(--line)}.bh-readout div:last-child{border-right:0}
 .bh-readout small{display:block;font:500 10px var(--mono);letter-spacing:.18em;color:var(--muted)}
 .bh-readout b{display:block;margin-top:4px;font:600 20px var(--mono);color:var(--cyan)}
-.bh-viz{position:relative;height:560px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(7,16,22,.6),rgba(3,7,10,.4))}
+.bh-viz{position:relative;overflow:hidden;height:560px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(7,16,22,.6),rgba(3,7,10,.4))}
 .bh-viz:before,.bh-viz:after{content:"";position:absolute;width:22px;height:22px;border:2px solid var(--cyan)}
 .bh-viz:before{top:-1px;left:-1px;border-right:0;border-bottom:0}.bh-viz:after{bottom:-1px;right:-1px;border-left:0;border-top:0}
 .bh-viz-label{position:absolute;font:500 10px var(--mono);letter-spacing:.16em;color:var(--muted);z-index:3}
